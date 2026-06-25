@@ -1,0 +1,28 @@
+# Environment
+.env
+Backend/.env
+Gearzi-frontend/.env
+
+# Virtual Environments
+.venv/
+venv/
+gvenv/
+
+# Python
+__pycache__/
+*.pyc
+
+# IDE
+.idea/
+.vscode/
+
+# macOS
+.DS_Store
+
+node_modules/
+Gearzi-frontend/node_modules/
+
+.DS_Store
+dist/
+dist-ssr/
+*.local

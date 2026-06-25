@@ -1,0 +1,16 @@
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class BrandCreate(BaseModel):
+    name: str = Field(..., min_length=2, max_length=100)
+
+
+class BrandUpdate(BaseModel):
+    name: str = Field(..., min_length=2, max_length=100)
+
+
+class BrandResponse(BaseModel):
+    id: int
+    name: str
+
+    model_config = ConfigDict(from_attributes=True)
