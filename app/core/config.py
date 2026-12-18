@@ -1,3 +1,4 @@
+from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings
 from functools import lru_cache
 
@@ -8,7 +9,8 @@ class Settings(BaseSettings):
 
     SECRET_KEY: str = "dev-secret-key-change-in-prod"
     ALGORITHM: str = "HS256"
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
+    # The frontend has no refresh flow, so this is how long a login lasts
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 720
 
     DATABASE_URL: str = "sqlite:///./dev.db"
 
@@ -34,6 +36,29 @@ class Settings(BaseSettings):
     TWILIO_WHATSAPP_NUMBER: str = ""
     
     GEARZI_ADMIN_WHATSAPP: str = ""
+
+    @field_validator("DATABASE_URL")
+    @classmethod
+    def normalize_database_url(cls, v: str) -> str:
+        # Hosts like Supabase/Render hand out "postgres://", which SQLAlchemy 2.x rejects
+        if v.startswith("postgres://"):
+            v = v.replace("postgres://", "postgresql://", 1)
+        # Supabase only accepts SSL connections
+        if "supabase.co" in v or "supabase.com" in v:
+            if "sslmode=" not in v:
+                v += ("&" if "?" in v else "?") + "sslmode=require"
+        return v
+
+    @model_validator(mode="after")
+    def check_production_settings(self):
+        if self.ENVIRONMENT == "production":
+            if self.SECRET_KEY == "dev-secret-key-change-in-prod":
+                raise ValueError("SECRET_KEY must be set in production")
+            if len(self.SECRET_KEY) < 32:
+                raise ValueError("SECRET_KEY must be at least 32 characters in production")
+            if self.DATABASE_URL.startswith("sqlite"):
+                raise ValueError("DATABASE_URL must point to Postgres in production")
+        return self
 
     class Config:
         env_file = ".env"

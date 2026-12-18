@@ -1,5 +1,7 @@
 # Environment
 .env
+.env.*
+!.env.example
 Backend/.env
 Gearzi-frontend/.env
 

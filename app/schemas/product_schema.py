@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Optional, Dict, Any
 
 
@@ -7,17 +7,17 @@ class ProductCreate(BaseModel):
     category_id: int
     brand_id: int
 
-    name: str
+    name: str = Field(..., min_length=1, max_length=200)
 
-    description: Optional[str] = None
+    description: Optional[str] = Field(None, max_length=5000)
 
     specifications: Optional[Dict[str, Any]] = None
 
-    daily_rate: float
+    daily_rate: float = Field(..., gt=0, le=10_000_000)
 
-    deposit_amount: Optional[float] = None
+    deposit_amount: Optional[float] = Field(None, ge=0, le=10_000_000)
 
-    quantity: int = 1
+    quantity: int = Field(1, ge=0, le=10_000)
 
 
 class ProductUpdate(BaseModel):
@@ -25,17 +25,17 @@ class ProductUpdate(BaseModel):
     category_id: int
     brand_id: int
 
-    name: str
+    name: str = Field(..., min_length=1, max_length=200)
 
-    description: Optional[str] = None
+    description: Optional[str] = Field(None, max_length=5000)
 
     specifications: Optional[Dict[str, Any]] = None
 
-    daily_rate: float
+    daily_rate: float = Field(..., gt=0, le=10_000_000)
 
-    deposit_amount: Optional[float] = None
+    deposit_amount: Optional[float] = Field(None, ge=0, le=10_000_000)
 
-    quantity: int
+    quantity: int = Field(..., ge=0, le=10_000)
 
     is_available: bool
 

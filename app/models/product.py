@@ -95,5 +95,6 @@ class Product(Base):
 
     images = relationship(
         "ProductImage",
-        back_populates="product"
+        back_populates="product",
+        cascade="all, delete-orphan"
     )

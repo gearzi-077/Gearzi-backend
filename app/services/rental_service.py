@@ -1,3 +1,5 @@
+from datetime import date, timedelta
+
 from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
 
@@ -35,6 +37,19 @@ class RentalService:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="Product not found"
+            )
+
+        if not product.is_active or not product.is_available:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=f"{product.name} is not available for rent right now"
+            )
+
+        # One day of slack covers timezone differences between client and server
+        if data.start_date.date() < date.today() - timedelta(days=1):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Start date cannot be in the past"
             )
 
         rental = RentalRequest(

@@ -25,9 +25,10 @@ from app.models import *
 target_metadata = Base.metadata
 
 # Override DB URL from settings
+# ("%" must be escaped for configparser — URL-encoded passwords contain it)
 config.set_main_option(
     "sqlalchemy.url",
-    settings.DATABASE_URL
+    settings.DATABASE_URL.replace("%", "%%")
 )
 
 # Logging
