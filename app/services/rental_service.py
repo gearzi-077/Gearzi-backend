@@ -67,13 +67,8 @@ class RentalService:
             rental
         )
 
-        await WhatsAppService.send_new_rental_request_to_admin(
-            customer_phone=data.customer_phone,
-            product_name=product.name,
-            start_date=data.start_date,
-            end_date=data.end_date,
-            notes=data.notes
-        )
+        # Owner gets a WhatsApp with the booking so they can check with the shop
+        await WhatsAppService.notify_owner_new_request(saved_rental)
 
         return saved_rental
 
@@ -234,19 +229,10 @@ class RentalService:
 
         if data.status == RentalStatus.APPROVED:
 
-            await WhatsAppService.send_rental_approved(
-                phone=updated_rental.customer_phone,
-                product_name=updated_rental.product.name,
-                quoted_amount=updated_rental.quoted_amount,
-                advance_amount=updated_rental.advance_amount
-            )
+            await WhatsAppService.notify_customer_approved(updated_rental)
 
         elif data.status == RentalStatus.REJECTED:
 
-            await WhatsAppService.send_rental_rejected(
-                phone=updated_rental.customer_phone,
-                product_name=updated_rental.product.name,
-                admin_notes=updated_rental.admin_notes
-            )
+            await WhatsAppService.notify_customer_rejected(updated_rental)
 
         return updated_rental

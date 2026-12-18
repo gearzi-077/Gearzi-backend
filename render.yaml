@@ -36,3 +36,5 @@ services:
         sync: false
       - key: GEARZI_ADMIN_WHATSAPP
         sync: false
+      - key: FRONTEND_URL
+        sync: false

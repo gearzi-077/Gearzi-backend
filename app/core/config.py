@@ -35,7 +35,11 @@ class Settings(BaseSettings):
     TWILIO_AUTH_TOKEN: str = ""
     TWILIO_WHATSAPP_NUMBER: str = ""
     
+    # Owner's WhatsApp number that receives new booking requests, e.g. +919876543210
     GEARZI_ADMIN_WHATSAPP: str = ""
+
+    # Public website URL, used for the admin-dashboard link in owner notifications
+    FRONTEND_URL: str = ""
 
     @field_validator("DATABASE_URL")
     @classmethod
