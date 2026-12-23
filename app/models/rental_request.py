@@ -5,7 +5,8 @@ from sqlalchemy import (
     DateTime,
     ForeignKey,
     Text,
-    Numeric
+    Numeric,
+    Float
 )
 from sqlalchemy.sql import func
 from sqlalchemy.orm import relationship
@@ -44,6 +45,22 @@ class RentalRequest(Base):
     end_date = Column(
         DateTime(timezone=True),
         nullable=False
+    )
+
+    # Where the customer wants the camera — typed area plus optional GPS pin
+    customer_location = Column(
+        String(300),
+        nullable=True
+    )
+
+    customer_latitude = Column(
+        Float,
+        nullable=True
+    )
+
+    customer_longitude = Column(
+        Float,
+        nullable=True
     )
 
     notes = Column(

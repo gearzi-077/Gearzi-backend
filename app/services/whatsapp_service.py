@@ -77,6 +77,13 @@ class WhatsAppService:
 """
         if customer.email:
             message += f"✉️ {customer.email}\n"
+        if rental.customer_location:
+            message += f"\n📍 *Location:* {rental.customer_location}\n"
+        if rental.customer_latitude is not None and rental.customer_longitude is not None:
+            message += (
+                "🗺 Map: https://maps.google.com/?q="
+                f"{rental.customer_latitude:.6f},{rental.customer_longitude:.6f}\n"
+            )
         if rental.notes:
             message += f"\n📝 {rental.notes}\n"
         message += "\nCheck availability with the shop, then approve or reject the order"

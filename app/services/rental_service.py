@@ -58,6 +58,9 @@ class RentalService:
             customer_phone=data.customer_phone,
             start_date=data.start_date,
             end_date=data.end_date,
+            customer_location=data.customer_location,
+            customer_latitude=data.customer_latitude,
+            customer_longitude=data.customer_longitude,
             notes=data.notes,
             status=RentalStatus.PENDING.value
         )
@@ -183,6 +186,10 @@ class RentalService:
             "customer_name": rental.user.name,
             "customer_email": rental.user.email,
             "customer_phone": rental.customer_phone,
+
+            "customer_location": rental.customer_location,
+            "customer_latitude": rental.customer_latitude,
+            "customer_longitude": rental.customer_longitude,
 
             "product_name": rental.product.name,
             "daily_rate": rental.product.daily_rate,
